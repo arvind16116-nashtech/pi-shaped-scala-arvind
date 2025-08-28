@@ -1,0 +1,74 @@
+1. What is the publish-subscribe model in Kafka? 
+Ans 1. The publish-subscribe model in Kafka is a messaging pattern where producers (publishers) send messages to topics, and consumers (subscribers) subscribe to those topics to receive messages. This model decouples producers and consumers: producers don’t need to know who will consume the messages, and consumers only need to know the topic to subscribe to.
+
+2. How does Kafka ensure message durability? 
+Ans 2. Kafka ensures message durability through several key mechanisms focused on replication, acknowledgment, and stable storage:
+	1. Replication
+	2. Acknowledgment Configuration
+	3. Write-Ahead Log and Disk Persistence
+	4. In-Sync Replica (ISR) Management
+	5. Fault Tolerance in Broker Failures
+
+3. What is the role of a Kafka topic and partition? 
+Ans 3. 
+	Role of a Kafka Topic : A topic is a named logical channel where messages (events) are published by producers and consumed by consumers. Topics organize data into categories, and each message within a topic is immutable and appended in order. Topics are multi-subscriber, meaning multiple consumers or consumer groups can independently read the same data. Topics act like durable logs that preserve all event history, enabling replay, fault tolerance, and decoupling between producers and consumers.
+	
+	Role of a Kafka Partition : A topic is split into multiple partitions, which are ordered, immutable sequences of messages stored across brokers for scalability and 		parallelism. Partitions allow Kafka to:
+
+	Distribute the load: Different partitions can be hosted on different brokers.
+
+	Scale consumers: Multiple consumers can read from different partitions in parallel.
+
+	Preserve order: Messages within a partition are strictly ordered by an offset.
+
+	Enable fault tolerance: Partitions are replicated across brokers, so data is preserved even if some brokers fail.
+
+	Messages with the same key are sent to the same partition, guaranteeing ordering for that key’s messages. Without a key, messages are distributed round-robin across partitions.
+
+4. What happens if a consumer fails while processing a message? 
+Ans 4. If a consumer fails processing a message, Kafka's offset mechanism ensures the message can be reprocessed on recovery, and additional retry or error handling strategies prevent message loss and allow graceful failure management.
+
+5. Compare Kafka with another messaging system like RabbitMQ or MQTT ?
+Ans 5. Here is a detailed comparison of Apache Kafka with two other popular messaging systems — RabbitMQ and MQTT — highlighting their differences in architecture, use cases, messaging model, and performance:
+If a Kafka consumer fails while processing a message, several scenarios and mechanisms come into play to ensure reliability and data integrity:
+	1. Message Not Committed
+	2. Retry Mechanisms
+	3. Error Handling Strategies
+	4. Consumer Offset Management
+	5. Spring Kafka Support (Example)
+
+Apache Kafka	
+	1. Distributed commit log with publish-subscribe and event stream model. Supports high-throughput, persistent streams.
+	2. Distributed, partitioned log with brokers and consumer groups supporting horizontal scalability.
+	3. Persisted to disk with replication across brokers, supports configurable retention.
+	4. High throughput, low latency, can process millions of messages per second with partitioning and horizontal scaling.
+	5. Event streaming, log aggregation, high-throughput data pipelines, real-time analytics.
+	6. Guaranteed within partitions; strict ordering per partition.
+	7. Proprietary protocol optimized for Kafka ecosystem.
+	8. Pull-based; consumers poll Kafka for messages at their pace. Supports consumer groups for load sharing.
+	9. Suitable for large messages and batch processing.
+	10. Strong ecosystem with Kafka Connect, Kafka Streams, KSQL for stream processing. Integrates with big data platforms.
+	
+RabbitMQ
+	1. Traditional message broker with queues, supports publish-subscribe and routing with exchanges.
+	2. Centralized broker(s) managing queues, supports clustering for scale but generally less distributed than Kafka.
+	3. Supports durable queues and messages with acknowledgments, persistence to disk but often less scalable.
+	4. Moderate throughput, suitable for complex routing and transactional messaging, scales vertically and with clustering.
+	5. Enterprise messaging, asynchronous processing, task queues, request-reply messaging.
+	6. Ordering guaranteed within queues but depends on routing and acknowledgment.
+	7. AMQP (Advanced Message Queuing Protocol) standard.
+	8. Push-based; broker pushes messages to consumers. Supports acknowledgments and re-queue.
+	9. Typically smaller messages but supports larger payloads with fragmentation.
+	10. Rich tooling for messaging patterns, management UI, supports plugins and extensions.
+	
+MQTT
+	1. Lightweight publish-subscribe protocol designed for IoT devices and low-bandwidth scenarios.
+	2. Broker-based, designed for low power, unreliable networks, normally used with centralized MQTT broker.
+	3. Designed for lightweight messaging, durability depends on QoS levels but generally transient messaging.
+	4. Optimized for low bandwidth and constrained devices, lower throughput but extremely lightweight.
+	5. IoT communication, telemetry, remote device control, resource-constrained networks.
+	6. No strict ordering guarantees; focuses on lightweight delivery.
+	7. MQTT protocol, a lightweight standard designed for IoT.
+	8. Push-based; broker pushes messages according to subscriptions with QoS levels.
+	9. Designed for small payload sizes to reduce bandwidth use.
+	10. Wide IoT ecosystem support; often integrated with lightweight device SDKs and gateways.
